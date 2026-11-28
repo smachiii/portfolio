@@ -1,24 +1,31 @@
 ---
-title: "エンラボ"
-url: "https://enn-lab.co.jp/lp/"
-tools: ["HTML", "Scss", "Javascript", "PHP", "Wordpress"]
+title: "ポートフォリオサイト（このサイト）"
+category: web
+url: "https://github.com/smachiii/portfolio"
+spec: "2026.11 公開｜個人開発"
+tools: ["Astro", "TypeScript", "Tailwind CSS v4", "MDX", "View Transitions", "Netlify", "pnpm"]
 order: 7
-thumbnail: ../../assets/images/works/works_07_thumb.jpg
+optimizeImages: true
+thumbnail: ../../assets/images/works/portfolio/thumb.jpg
+# 画像は 2026.11 時点の本番の About ページ全体を撮影したもの（サムネイルは Home + About）
 pc:
-  - ../../assets/images/works/works_07-1_pc.jpg
-  - ../../assets/images/works/works_07-2_pc.jpg
-  - ../../assets/images/works/works_07-3_pc.jpg
+  - ../../assets/images/works/portfolio/pc_about.jpg
 sp:
-  - ../../assets/images/works/works_07-1_sp.png
-  - ../../assets/images/works/works_07-2_sp.png
-  - ../../assets/images/works/works_07-3_sp.png
+  - ../../assets/images/works/portfolio/sp_about.jpg
 ---
-{/* 旧サイトでは非表示にしていた説明文。表示するならコメントを外す
 
-指定障害福祉サービス・自立訓練事業されているお客様のプロモーションサイト。
+このポートフォリオサイトです。Nuxt.js（Vue）+ SCSS で作っていた旧サイトを、Astro + Tailwind CSS v4 で作り直しました。ソースコードは GitHub で公開しています。
 
-お客様のご要望により、HTMLベースで制作後、ワードプレスに組み込みました。
+## 課題
 
-お問い合わせフォームは各事業所に送信できるようプラグインを拡張。
+- 旧サイトはフレームワークと依存パッケージが古くなり、更新や実績の追加がしづらくなっていた
+- 実績ごとに載せたい内容（Web サイト・印刷物、ページ全体のキャプチャ、注記など）が違い、1つのテンプレートでは表現しきれなかった
+- 作り直しても、旧サイトの URL や検索エンジンからの評価は引き継ぎたい
 
-*/}
+## アプローチ
+
+- **静的サイトとして高速に**：Astro で全ページを静的に出力し、必要なところ以外は JavaScript を送らない構成に
+- **実績を MDX で管理**：Content Collections と zod のスキーマで、Web と印刷物それぞれに必要な項目を型で定義。ファイルを1つ足すだけで実績を追加できる
+- **デザイントークンで統一**：Tailwind CSS v4 の `@theme` に色・影・行間などを定義し、任意値を使わずトークンだけでスタイリング
+- **見せ方の工夫**：ページ遷移は View Transitions でなめらかに。縦に長いページ全体のキャプチャはスクロールできる枠に、印刷物はクリックで拡大できるライトボックスで表示
+- **移行と運用**：旧 URL から新しいページへの 301 リダイレクト、サイトマップと Search Console の設定、外部リンク切れを確認するスクリプトを用意

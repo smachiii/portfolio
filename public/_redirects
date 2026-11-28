@@ -1,10 +1,14 @@
+# 旧 Nuxt サイトの URL（/caseNN）→ 新しい実績ページ
+/case10 /works/case01 301
+/case11 /works/case02 301
 /case02 /works 301
-/case03 /works/case03 301
-/case04 /works/case04 301
-/case06 /works/case06 301
-/case07 /works/case07 301
-/case08 /works/case08 301
-/case09 /works/case09 301
-/case10 /works/case10 301
-/case11 /works/case11 301
+/case03 /works 301
+/case04 /works 301
+/case06 /works 301
+/case07 /works 301
+/case08 /works 301
+/case09 /works 301
 /case12 /works 301
+
+# Gallery は非表示（再表示するときはこの行を消す）
+/gallery /works 302

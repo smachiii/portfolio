@@ -3,21 +3,42 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /**
- * 実績（旧 pages/case01.vue〜case12.vue）
- * 1件 = src/content/works/<id>.mdx。URL は /works/<id>
+ * 実績。1件 = src/content/works/<id>.mdx。URL は /works/<id>
+ * - category: 'web'   … Web サイト。url と pc / sp（画面キャプチャ）を使う
+ * - category: 'print' … 紙媒体。spec（仕様）と images（キャプション付き画像）を使う
  */
 const works = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/works' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      url: z.string().url(),
+      category: z.enum(['web', 'print']).default('web'),
+      url: z.string().url().optional(),
+      /** 媒体の仕様（例: A4 巻三つ折り）。主に print で使う */
+      spec: z.string().optional(),
       tools: z.array(z.string()),
       /** 一覧での並び順（大きいほど先頭） */
       order: z.number(),
-      thumbnail: image(),
-      pc: z.array(image()),
-      sp: z.array(image()),
+      /** 一覧のサムネイル。未用意の間は省略できる（その場合は draft: true にしておく） */
+      thumbnail: image().optional(),
+      pc: z.array(image()).default([]),
+      sp: z.array(image()).default([]),
+      /** キャプション付きの画像。layout: 'full' は横幅いっぱい、'third' は3列で並べる */
+      images: z
+        .array(
+          z.object({
+            src: image(),
+            alt: z.string(),
+            caption: z.string().optional(),
+            layout: z.enum(['full', 'third']).default('full'),
+          }),
+        )
+        .default([]),
+      /**
+       * 旧サイトから移した低解像度の画像は false（OriginalImage で元ファイルのまま配信）。
+       * 高解像度で用意した画像は true（<Image /> で最適化して配信）
+       */
+      optimizeImages: z.boolean().default(false),
       /** true にすると一覧・詳細ページに出さない */
       draft: z.boolean().default(false),
     }),

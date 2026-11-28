@@ -1,0 +1,112 @@
+---
+/**
+ * 画像のポップアップ表示。data-lightbox を付けた <a href="画像URL"> をクリックすると、
+ * ページの上に画像を重ねて表示する。JS が動かない環境では、リンクとして画像を開く。
+ * - 画像をクリック: 画面に収まる表示 ⇄ 原寸表示（スクロールで細部を見られる）
+ * - 背景クリック / 閉じるボタン / Esc: 閉じる
+ */
+---
+
+<dialog id="lightbox" class="lightbox" aria-label="画像の拡大表示">
+  <button type="button" class="lightbox-close font-en" data-lightbox-close aria-label="閉じる">
+    ✕
+  </button>
+  <div class="lightbox-body" data-lightbox-body>
+    <img class="lightbox-img" data-lightbox-img alt="" />
+  </div>
+</dialog>
+
+<style>
+  .lightbox {
+    width: 100vw;
+    height: 100svh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+  .lightbox::backdrop {
+    background: rgb(20 24 32 / 0.85);
+    backdrop-filter: blur(4px);
+  }
+  .lightbox[open] {
+    animation: lightbox-in 0.25s ease both;
+  }
+  .lightbox-body {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 56px 16px 24px;
+    overflow: auto;
+  }
+  .lightbox-img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 4px;
+    cursor: zoom-in;
+  }
+  /* 原寸表示 */
+  .lightbox-body.is-zoomed {
+    place-items: start;
+  }
+  .lightbox-body.is-zoomed .lightbox-img {
+    max-width: none;
+    max-height: none;
+    cursor: zoom-out;
+  }
+  .lightbox-close {
+    position: fixed;
+    top: 12px;
+    right: 16px;
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.15);
+    color: #fff;
+    font-size: 18px;
+    line-height: 40px;
+    text-align: center;
+    cursor: pointer;
+  }
+  @keyframes lightbox-in {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  function setup() {
+    const dialog = document.querySelector<HTMLDialogElement>('#lightbox');
+    if (!dialog || dialog.dataset.ready) return;
+    dialog.dataset.ready = 'true';
+    const body = dialog.querySelector<HTMLElement>('[data-lightbox-body]')!;
+    const img = dialog.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
+
+    document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        img.src = link.href;
+        img.alt = link.querySelector('img')?.alt ?? '';
+        body.classList.remove('is-zoomed');
+        dialog.showModal();
+      });
+    });
+
+    img.addEventListener('click', (e) => {
+      e.stopPropagation();
+      body.classList.toggle('is-zoomed');
+    });
+    // 画像以外（背景）をクリックしたら閉じる
+    body.addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-lightbox-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => img.removeAttribute('src'));
+  }
+
+  // ClientRouter でのページ遷移後にも登録し直す
+  document.addEventListener('astro:page-load', setup);
+</script>

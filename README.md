@@ -55,5 +55,5 @@ wrangler.jsonc        Cloudflare の設定（移行時用）
 - [ ] GitHub の main を新コードに置き換え（旧コードは nuxt-legacy / v1-nuxt に退避）
 - [ ] 独自ドメインの取得 → Cloudflare へ移行（上の手順）
 - [ ] Google Search Console に登録し、`sitemap-index.xml` を送信
-- [ ] お問い合わせフォーム（Netlify の間は Netlify Forms が使える）。今は `/contact` のボタンを無効にしてある
+- [x] お問い合わせフォーム（Netlify Forms。送信後は `/contact/thanks`。通知メールは Netlify の管理画面で設定）
 - [ ] 必要に応じて ESLint（`eslint-plugin-astro`）を追加

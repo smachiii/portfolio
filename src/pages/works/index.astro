@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import OriginalImage from '@/components/OriginalImage.astro';
+import WorkImage from '@/components/WorkImage.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageTitle from '@/components/PageTitle.astro';
 import Panel from '@/components/Panel.astro';
@@ -19,13 +19,21 @@ const works = (await getCollection('works', ({ data }) => !data.draft)).sort(
           <li>
             <a href={`/works/${work.id}`} class="group block text-center hover:opacity-100">
               <div class="overflow-hidden rounded-md shadow-card">
-                <OriginalImage
-                  src={work.data.thumbnail}
-                  alt=""
-                  class="w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
+                {work.data.thumbnail ? (
+                  <WorkImage
+                    src={work.data.thumbnail}
+                    alt=""
+                    optimize={work.data.optimizeImages}
+                    widths={[580, 1160]}
+                    sizes="(min-width: 640px) 50vw, 100vw"
+                    class="w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                ) : (
+                  <div class="aspect-3/2 bg-muted" />
+                )}
               </div>
-              <p class="mt-3 text-sm leading-heading">{work.data.title}</p>
+              <p class="mt-3 font-en text-xs leading-heading text-primary uppercase">{work.data.category}</p>
+              <p class="mt-1 text-sm leading-heading">{work.data.title}</p>
             </a>
           </li>
         ))

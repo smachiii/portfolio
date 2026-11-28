@@ -3,7 +3,9 @@ const links = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/works', label: 'Works' },
-  { href: '/gallery', label: 'Gallery' },
+  // Gallery は非表示（再表示するときは src/pages/_gallery.astro を gallery.astro に戻してこの行を復活させ、_redirects の /gallery を消す）
+  // { href: '/gallery', label: 'Gallery' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';

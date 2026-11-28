@@ -18,7 +18,7 @@ export default defineConfig({
     react(),
     sitemap({
       // noindex のページはサイトマップに載せない
-      filter: (page) => !/\/(contact|404)\/?$/.test(new URL(page).pathname),
+      filter: (page) => !/\/(contact(\/thanks)?|404)\/?$/.test(new URL(page).pathname),
     }),
   ],
   vite: {
