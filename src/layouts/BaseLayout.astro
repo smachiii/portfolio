@@ -25,11 +25,13 @@ const {
 } = Astro.props;
 // ページ遷移アニメーション（旧 Nuxt の page transition を再現）
 // 旧ページが下にずれながら消え、そのあと新ページが下からふわっと出てくる。
-// 動きは旧サイトのまま、何度移動してももたつかないよう合計 0.45 秒ほどに短くしている（旧サイトは約 0.8 秒）
-const easing = 'cubic-bezier(1, 0.25, 0.25, 1)';
+// 消える動きは旧サイトのイージングで 0.2 秒。出てくる動きは、旧サイトのイージング（途中で一気に動く）だと
+// 30px のスライドが一瞬に見えるので、最初から少しずつ減速する ease-out にして 0.6 秒かけて落ち着かせる
+const leaveEasing = 'cubic-bezier(1, 0.25, 0.25, 1)';
+const enterEasing = 'cubic-bezier(0, 0, 0.58, 1)';
 const pageAnimation = {
-  old: { name: 'page-leave', duration: '0.2s', easing, fillMode: 'both' },
-  new: { name: 'page-enter', duration: '0.35s', delay: '0.1s', easing, fillMode: 'both' },
+  old: { name: 'page-leave', duration: '0.2s', easing: leaveEasing, fillMode: 'both' },
+  new: { name: 'page-enter', duration: '0.6s', delay: '0.1s', easing: enterEasing, fillMode: 'both' },
 };
 const pageTransition: TransitionDirectionalAnimations = {
   forwards: pageAnimation,
