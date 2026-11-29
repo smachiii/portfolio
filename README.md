@@ -93,8 +93,5 @@ wrangler.jsonc        Cloudflare の設定（移行時用）
 
 ## 残タスク
 
-- [x] GitHub の main を新コードに置き換え（旧コードは nuxt-legacy / v1-nuxt に退避）
-- [x] Google Search Console に登録し、`sitemap-index.xml` を送信
-- [x] お問い合わせフォーム（Netlify Forms）
 - [ ] 独自ドメインの取得 → Cloudflare へ移行（上の手順）
 - [ ] 実績の時期・立場の確認（frontmatter に `TODO（仮）` のコメントがあるもの）
