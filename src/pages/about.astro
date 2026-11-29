@@ -19,10 +19,14 @@ const skills = [
       'React',
       'Next.js',
       'Tailwind CSS',
+      'shadcn/ui',
       'Redux Toolkit',
       'Vite / Nx',
       'Jest / Vitest / Playwright',
       'Astro',
+      'Atomic Design',
+      'Chrome 拡張機能',
+      'Git',
     ],
   },
   {
@@ -39,13 +43,39 @@ const skills = [
   },
 ];
 
-const certifications = ['色彩検定 UC級', 'HCD基礎検定', 'UX検定基礎'];
+// デザイン・UX 系の検定を先に見せ、職種と直接関係しない免許・資格は別のグループに分ける
+const certifications = [
+  { label: 'Design / UX', items: ['色彩検定 UC級', 'パーソナルカラリスト検定 3級', 'HCD基礎検定', 'UX検定基礎'] },
+  { label: 'License', items: ['美容師免許', 'SBS メイクディレクター 2級', '食品衛生責任者'] },
+];
 
+// icon は viewBox 0 0 24 24 の塗りのパス。GitHub・Zenn・X は各サービスのロゴ（Simple Icons と同じ形）。
+// YOUTRUST は SVG のロゴが手に入らないため、仕事を表すかばんのアイコンで代用している
 const links = [
-  { label: 'GitHub', note: 'Code', href: 'https://github.com/smachiii' },
-  { label: 'Zenn', note: 'Articles', href: 'https://zenn.dev/s_machino' },
-  { label: 'YOUTRUST', note: 'Career', href: 'https://youtrust.jp/users/matchy' },
-  { label: 'X', note: 'Posts', href: 'https://x.com/matchy_smachiii' },
+  {
+    label: 'GitHub',
+    note: 'Code',
+    href: 'https://github.com/smachiii',
+    icon: 'M12,0C5.4,0,0,5.4,0,12c0,5.3,3.4,9.8,8.2,11.4C8.8,23.5,9,23.1,9,22.8v-2.2c-3.3,0.7-4-1.4-4-1.4c-0.5-1.4-1.3-1.8-1.3-1.8c-1.1-0.7,0.1-0.7,0.1-0.7c1.2,0.1,1.8,1.2,1.8,1.2c1.1,1.8,2.8,1.3,3.5,1c0.1-0.8,0.4-1.3,0.8-1.6C7.1,17,4.3,16,4.3,11.4c0-1.3,0.5-2.4,1.2-3.2C5.5,7.9,5,6.6,5.7,5c0,0,1-0.3,3.3,1.2c1-0.3,2-0.4,3-0.4c1,0,2,0.1,3,0.4C17.3,4.7,18.3,5,18.3,5c0.7,1.7,0.2,2.9,0.1,3.2c0.8,0.8,1.2,1.9,1.2,3.2c0,4.6-2.8,5.6-5.5,5.9c0.4,0.4,0.8,1.1,0.8,2.2v3.3c0,0.3,0.2,0.7,0.8,0.6C20.6,21.8,24,17.3,24,12C24,5.4,18.6,0,12,0z',
+  },
+  {
+    label: 'Zenn',
+    note: 'Articles',
+    href: 'https://zenn.dev/s_machino',
+    icon: 'M.264 23.771h4.984c.264 0 .498-.147.645-.352L19.614.874c.176-.293-.029-.645-.381-.645h-4.72c-.235 0-.44.117-.557.323L.03 23.361c-.088.176.029.41.234.41zM17.445 23.419l6.479-10.408c.205-.323-.029-.733-.41-.733h-4.691c-.176 0-.352.088-.44.235l-6.655 10.643c-.176.264.029.616.352.616h4.779c.234-.001.468-.118.586-.353z',
+  },
+  {
+    label: 'YOUTRUST',
+    note: 'Career',
+    href: 'https://youtrust.jp/users/matchy',
+    icon: 'M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z',
+  },
+  {
+    label: 'X',
+    note: 'Posts',
+    href: 'https://x.com/matchy_smachiii',
+    icon: 'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z',
+  },
 ];
 ---
 
@@ -71,11 +101,32 @@ const links = [
         </div>
       </div>
       <div class="mt-6 space-y-4">
-        <p>Web 制作会社でのデザイン・コーディング、フリーランスでの Web アプリケーション開発を経て、現在は SaaS 企業でフロントエンドエンジニアとして働いています。</p>
-        <p>2023 年からは新規事業の立ち上げメンバーとして、市場調査から生成 AI プロダクトの UI / UX デザイン、フロントエンド開発、プロンプトエンジニアリングまで、職種の枠にとらわれず幅広く担当しています。</p>
-        <p>日々の開発では Claude Code などの AI ツールを活用し、社内の AI 活用ワーキングチームで開発者向けの推進活動も行っています。</p>
+        <p>Web 制作会社でのデザイン・コーディングとチームリーダー、フリーランスでのフロントエンド開発を経て、現在は SaaS 企業でフロントエンドエンジニアとして働いています。</p>
+        <p>2023 年からは生成 AI プロダクトの立ち上げに参加し、UI / UX デザインからフロントエンド開発、プロンプトエンジニアリングまで幅広く担当。日々の開発では Claude Code などの AI ツールも活用しています。</p>
         <p>個人での Web サイト制作・アプリケーション開発のご依頼も承っています。</p>
       </div>
+      {/* 依頼への導線。ご依頼の案内文のすぐ下に置き、読んだ流れでお問い合わせフォームへ進めるようにする */}
+      <a
+        href="/contact"
+        class="group mt-6 inline-flex h-12 max-w-full items-center gap-4 rounded-full bg-primary pr-2 pl-7 tracking-body text-surface shadow-card duration-300 hover:-translate-y-0.5 hover:bg-primary-hover hover:text-surface hover:opacity-100"
+      >
+        お仕事のご相談はこちら
+        {/* 白い丸の中の矢印。ホバーで右へ少し動く */}
+        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface text-primary">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            class="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </span>
+      </a>
     </div>
 
     <div>
@@ -100,9 +151,22 @@ const links = [
 
     <div>
       <SectionTitle>Certifications</SectionTitle>
-      <ul class="list-inside list-disc">
-        {certifications.map((c) => <li>{c}</li>)}
-      </ul>
+      <dl class="space-y-4">
+        {
+          certifications.map((group) => (
+            <div class="sm:flex sm:gap-6">
+              <dt class="shrink-0 font-en text-sm leading-heading font-normal sm:w-28 sm:py-1">{group.label}</dt>
+              <dd>
+                <ul class="mt-2 list-inside list-disc marker:text-gray-300 sm:mt-0 sm:flex sm:flex-wrap sm:gap-x-8">
+                  {group.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
 
     <div>
@@ -117,7 +181,10 @@ const links = [
                 rel="noopener"
                 class="group flex items-center justify-between gap-4 rounded-md border border-secondary bg-surface/60 px-5 py-3 hover:-translate-y-0.5 hover:border-primary hover:opacity-100 hover:shadow-card"
               >
-                <span class="min-w-0">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="size-6 shrink-0 text-primary">
+                  <path d={link.icon} />
+                </svg>
+                <span class="min-w-0 flex-1">
                   <span class="block font-en text-lg leading-heading font-normal">{link.label}</span>
                   <span class="mt-0.5 block truncate text-xs leading-heading text-ink/60">{link.note}</span>
                 </span>
