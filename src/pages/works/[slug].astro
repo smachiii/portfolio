@@ -145,7 +145,7 @@ const thirdImages = images.filter((img) => img.layout === 'third');
           <div class="grid gap-6 sm:grid-cols-4">
             {pcTall.map((src, i) => (
               <figure class="sm:col-span-3">
-                <div class="h-160 overflow-y-auto rounded-md shadow-card">
+                <div class="max-h-160 overflow-y-auto rounded-md shadow-card">
                   <WorkImage
                     src={src}
                     alt={`${title} PC版 ページ全体 ${i + 1}`}
@@ -160,7 +160,7 @@ const thirdImages = images.filter((img) => img.layout === 'third');
             ))}
             {spTall.map((src, i) => (
               <figure class="mx-auto w-full max-w-xs">
-                <div class="h-160 overflow-y-auto rounded-md shadow-card">
+                <div class="max-h-160 overflow-y-auto rounded-md shadow-card">
                   <WorkImage
                     src={src}
                     alt={`${title} スマホ版 ページ全体 ${i + 1}`}
