@@ -3,7 +3,7 @@ title: "ポートフォリオサイト"
 category: web
 url: "https://github.com/smachiii/portfolio"
 spec: "2026.11 公開｜個人開発"
-tools: ["Astro", "TypeScript", "Tailwind CSS v4", "MDX", "WebGL", "View Transitions", "Netlify", "pnpm"]
+tools: ["Astro", "TypeScript", "Tailwind CSS v4", "MDX", "WebGL", "Netlify", "ESLint"]
 roles: ["デザイン", "開発"]
 order: 12
 optimizeImages: true
@@ -15,19 +15,18 @@ sp:
   - ../../assets/images/works/portfolio/sp_about.jpg
 ---
 
-このポートフォリオサイトです。Nuxt.js（Vue）+ SCSS で作っていた旧サイトを、Astro + Tailwind CSS v4 で作り直しました。ソースコードは GitHub で公開しています。
+このポートフォリオサイトです。Nuxt.js + SCSS で作っていた旧サイトを、Astro + Tailwind CSS v4 で作り直しました。ソースコードは GitHub で公開しています。
 
 ## 課題
 
 - 旧サイトはフレームワークと依存パッケージが古くなり、更新や実績の追加がしづらくなっていた
-- 実績ごとに載せたい内容（Web サイト・印刷物、ページ全体のキャプチャ、注記など）が違い、1つのテンプレートでは表現しきれなかった
-- 作り直しても、旧サイトの URL や検索エンジンからの評価は引き継ぎたい
+- 実績ごとに載せたい内容（Web サイト・印刷物、ページ全体のキャプチャなど）が違い、1つのテンプレートでは表現しきれなかった
+- 旧サイトの URL や検索エンジンからの評価は引き継ぎたい
 
 ## アプローチ
 
-- **静的サイトとして高速に**：Astro で全ページを静的に出力し、必要なところ以外は JavaScript を送らない構成に
-- **実績を MDX で管理**：Content Collections と zod のスキーマで、Web と印刷物それぞれに必要な項目を型で定義。ファイルを1つ足すだけで実績を追加できる
-- **デザイントークンで統一**：Tailwind CSS v4 の `@theme` に色・影・行間などを定義し、任意値を使わずトークンだけでスタイリング
-- **背景のアニメーション**：旧サイトの背景画像の曲線を WebGL のシェーダーで描き直し、布のようにゆっくり波打たせた。WebGL が使えない環境や「視差効果を減らす」設定では、静止した背景のまま表示
-- **見せ方の工夫**：ページ遷移は View Transitions でなめらかに。縦に長いページ全体のキャプチャはスクロールできる枠に、印刷物はクリックで拡大できるライトボックスで表示
-- **移行と運用**：旧 URL から新しいページへの 301 リダイレクト、サイトマップと Search Console の設定、外部リンク切れを確認するスクリプトを用意
+- **高速な静的サイト**：Astro で静的に出力し、JavaScript は必要な箇所だけに。リンクの先読みと画像の WebP 化で、ページ遷移と表示を軽く
+- **実績を MDX で管理**：Content Collections と zod で Web・印刷物それぞれの項目を型で定義し、ファイルを1つ足すだけで追加できる仕組みに
+- **デザイントークンで統一**：Tailwind CSS v4 の `@theme` に色・影・行間などを定義し、トークンだけでスタイリング
+- **見せ方の工夫**：旧サイトの背景の曲線を WebGL で描き直し、ゆっくり波打たせるアニメーションに。ページ遷移は View Transitions、縦長のキャプチャはスクロールできる枠で表示
+- **運用まで見据えて**：Netlify Forms でサーバーなしのお問い合わせフォーム、ESLint（アクセシビリティのルール含む）でコードの品質管理、旧 URL からの 301 リダイレクトと Search Console の設定
