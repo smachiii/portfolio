@@ -1,0 +1,133 @@
+---
+/**
+ * 背景のアニメーション（WebGL）。背景画像（main.jpg、シルクのような S字の曲線）と同じ見た目をシェーダーで描き、
+ * 布がゆっくり波打つように動かす。
+ * - body の背景画像はそのまま残し、WebGL が使えない環境ではそれが見える
+ * - 動きを減らす設定（prefers-reduced-motion）のときは、止まった1枚だけ描く
+ * - タブが裏にあるときは描画を止める
+ * - transition:persist でページ遷移しても作り直さない
+ */
+---
+
+<canvas
+  id="silk-bg"
+  transition:persist
+  aria-hidden="true"
+  class="pointer-events-none fixed inset-0 -z-10 size-full opacity-0 transition-opacity duration-1000"
+></canvas>
+
+<script>
+  const FRAGMENT = `
+    precision highp float;
+    uniform vec2 r;
+    uniform float t;
+    float band(float x, float w) { return exp(-x * x / w); }
+    void main() {
+      vec2 uv = gl_FragCoord.xy / r;
+      // 元の背景画像（1920×980）を background-size: cover・左上基準で敷いたときと同じ座標にする。
+      // x: 左 0 → 右 1、v: 上 0 → 下 1
+      float ar = r.x / r.y;
+      const float IMG = 1920.0 / 980.0;
+      float x = ar < IMG ? uv.x * ar / IMG : uv.x;
+      float v = ar < IMG ? 1.0 - uv.y : (1.0 - uv.y) * IMG / ar;
+
+      // 元画像の曲線を測って合わせた形。上端ではほぼ縦に並び、下へ行くほど右へ流れて広がる。
+      // 線の上端の位置 x0 を逆算する（x = x0 + B(x0) * v^1.8 を数回の反復で解く）。sway で布がゆっくり波打つ
+      float sway = 0.03 * sin(v * 3.0 + t * 0.4 + x * 3.0) + 0.015 * sin(v * 6.0 - t * 0.3 + x * 2.0);
+      float g = pow(v, 1.8);
+      float x0 = x;
+      for (int i = 0; i < 12; i++) {
+        float B = 0.32 * pow(clamp((x0 + 0.06) / 0.36, 0.0, 1.0), 0.8);
+        x0 = 0.5 * x0 + 0.5 * (x - B * g - sway);
+      }
+      // 上端での間隔は、左ほど広く右ほど狭い（元画像の並びに合わせた対数の目盛り）
+      // t * 0.06 で線が少しずつ右へ流れていく
+      float s = -log(1.0 - clamp(x0, 0.0, 0.56) / 0.62) / 0.17 - t * 0.06;
+      float f = fract(s) - 0.5;
+      float id = floor(s);
+      float k = fract(sin(id * 91.7) * 4373.1);
+
+      // 右へ行くほど線をぼかして淡くし、光の中に溶け込ませる
+      float fade = 1.0 - 0.85 * smoothstep(0.4, 0.54, x0);
+      float blur = 1.0 + 2.0 * smoothstep(0.4, 0.6, x0);
+      float ridge = band(f, 0.012 * blur) * (0.7 + 0.3 * k) + band(f, 0.05 * blur) * 0.25;
+      // ひだが光を受ける明暗を線ごとにずらしてゆっくり動かし、立体感を出す
+      float fold = 0.5 + 0.5 * sin((1.0 - v) * 2.2 - id * 0.6 + t * 0.35);
+
+      vec3 col = vec3(0.835, 0.85, 0.885) + vec3(0.04, 0.04, 0.035) * ((1.0 - v) * 0.2 + x * 0.6);
+      col += ridge * (0.04 + 0.03 * fold) * fade;
+      // 線の束の右側を斜めに走る、ふんわりした光の帯
+      col += band(x0 - 0.53 + 0.03 * sin(t * 0.2), 0.004) * vec3(0.045, 0.04, 0.035);
+      // グラデーションの縞（バンディング）を目立たなくするディザ
+      col += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+  const VERTEX = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }';
+
+  const start = (canvas: HTMLCanvasElement) => {
+    const gl = canvas.getContext('webgl', { antialias: false });
+    if (!gl) return canvas.remove();
+
+    const compile = (type: number, source: string) => {
+      const shader = gl.createShader(type)!;
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      return shader;
+    };
+    const program = gl.createProgram()!;
+    gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX));
+    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return canvas.remove();
+    gl.useProgram(program);
+
+    // 画面全体を覆う三角形1枚
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const position = gl.getAttribLocation(program, 'p');
+    gl.enableVertexAttribArray(position);
+    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+    const uResolution = gl.getUniformLocation(program, 'r');
+    const uTime = gl.getUniformLocation(program, 't');
+
+    const resize = () => {
+      // 背景はぼかした表現なので、高解像度ディスプレイでも 1.5 倍までに抑えて負荷を下げる
+      const dpr = Math.min(window.devicePixelRatio, 1.5);
+      canvas.width = Math.round(window.innerWidth * dpr);
+      canvas.height = Math.round(window.innerHeight * dpr);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    };
+    const draw = (seconds: number) => {
+      gl.uniform2f(uResolution, canvas.width, canvas.height);
+      gl.uniform1f(uTime, seconds);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const origin = performance.now();
+    let frame = 0;
+    const loop = (now: number) => {
+      draw((now - origin) / 1000);
+      frame = requestAnimationFrame(loop);
+    };
+    const play = () => {
+      cancelAnimationFrame(frame);
+      if (reducedMotion.matches || document.hidden) draw((performance.now() - origin) / 1000);
+      else frame = requestAnimationFrame(loop);
+    };
+
+    resize();
+    play();
+    canvas.classList.remove('opacity-0');
+    window.addEventListener('resize', () => {
+      resize();
+      if (reducedMotion.matches) draw((performance.now() - origin) / 1000);
+    });
+    document.addEventListener('visibilitychange', play);
+    reducedMotion.addEventListener('change', play);
+  };
+
+  const canvas = document.getElementById('silk-bg');
+  if (canvas instanceof HTMLCanvasElement) start(canvas);
+</script>

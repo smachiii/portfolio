@@ -4,11 +4,11 @@
 /case02 /works 301
 /case03 /works 301
 /case04 /works 301
-/case06 /works 301
+/case06 /works/case10 301
 /case07 /works 301
-/case08 /works 301
+/case08 /works/case11 301
 /case09 /works 301
-/case12 /works 301
+/case12 /works/case09 301
 
 # Gallery は非表示（再表示するときはこの行を消す）
 /gallery /works 302
