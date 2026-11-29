@@ -1,6 +1,7 @@
 # 旧 Nuxt サイトの URL（/caseNN）→ 新しい実績ページ
 /case10 /works/case01 301
 /case11 /works/case02 301
+/case01 /works/case12 301
 /case02 /works 301
 /case03 /works 301
 /case04 /works 301

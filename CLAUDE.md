@@ -21,6 +21,7 @@ Satomi Machino のポートフォリオサイト。Astro + Tailwind CSS v4 で�
 - 画像は `src/assets/` に置く（`public/` に置かない）。旧サイトから移した低解像度の画像は、再圧縮で劣化しないよう `OriginalImage`（元ファイルをそのまま配信）で表示する。新しく高解像度の画像を追加・差し替えたときは `astro:assets` の `<Image />` を使ってよい。
 - 実績の追加は `src/content/works/<id>.mdx` を作るだけ。frontmatter のスキーマは `src/content.config.ts`。Web サイトは `category: web`（url・pc・sp）、紙媒体は `category: print`（spec・images）。新しく高解像度で用意した画像を使う実績は `optimizeImages: true` にする（`WorkImage` が `<Image />` で最適化する）。
 - 実績に載せる画像は、社員の顔・氏名、電話・メール・住所、QR コードなどの個人情報をぼかしてから置く（リポジトリは public）。
-- ギャラリーの追加は `src/data/gallery.ts` に1行追加し、画像を `src/assets/images/gallery/` に置く。
-- 共通パーツ: `PageTitle`（h1）、`Panel`（すりガラスのコンテンツ枠）、`SectionTitle`（h2）。
+- ギャラリーは非表示中（`src/pages/_gallery.astro`。戻し方は README）。追加するときは `src/data/gallery.ts` に1行追加し、画像を `src/assets/images/gallery/` に置く。
+- 背景は `SilkBackground.astro`（WebGL）。動きを減らす設定・WebGL 非対応・タブ非表示のときの扱いを崩さない。
+- 共通パーツ: `PageTitle`（h1）、`Panel`（すりガラスのコンテンツ枠）、`SectionTitle`（h2）、`WorkImage` / `OriginalImage`（実績画像）、`Lightbox`。
 - 変更後は `pnpm build` が通ることを確認する。

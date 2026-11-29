@@ -31,7 +31,7 @@ const skills = [
   },
   {
     label: 'Design',
-    items: ['Figma', 'Photoshop', 'Illustrator', 'UI / UX デザイン', 'DTP'],
+    items: ['Figma', 'Photoshop', 'Illustrator', 'UI / UX デザイン', 'ディレクション', 'DTP'],
   },
   {
     label: 'AI',
@@ -49,8 +49,8 @@ const certifications = [
   { label: 'License', items: ['美容師免許', 'SBS メイクディレクター 2級', '食品衛生責任者'] },
 ];
 
-// icon は viewBox 0 0 24 24 の塗りのパス。GitHub・Zenn・X は各サービスのロゴ（Simple Icons と同じ形）。
-// YOUTRUST は SVG のロゴが手に入らないため、仕事を表すかばんのアイコンで代用している
+// icon は塗りのパス（複数あるときは、先のものを薄く重ねて奥に見せる）。viewBox の既定は 0 0 24 24。
+// GitHub・Zenn・X は各サービスのロゴ（Simple Icons と同じ形）、YOUTRUST は公式ロゴのシンボル部分（Brandfetch の SVG から抜き出し）
 const links = [
   {
     label: 'GitHub',
@@ -68,7 +68,11 @@ const links = [
     label: 'YOUTRUST',
     note: 'Career',
     href: 'https://youtrust.jp/users/matchy',
-    icon: 'M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z',
+    viewBox: '1832 37 79 79',
+    icon: [
+      'M1899.273 83.391l-14.69-3.67a24.541 24.541 0 00-40.837-10.2A15.285 15.285 0 011832.91 74c-.193 0-.385 0-.576-.012a39.302 39.302 0 00-.079 2.46 39.123 39.123 0 0011.083 27.334 24.537 24.537 0 0035.117.424z',
+      'M1899.685 49.113a24.538 24.538 0 00-35.112-.422L1844 69.267l-.086.083c-.07.072-.142.143-.213.213a15.311 15.311 0 01-7.06 3.982c.5.974 1.043 1.923 1.62 2.848.128.206.26.41.392.614l.029.045a39.258 39.258 0 0061.289 5.687 15.274 15.274 0 0110.15-3.841c.193 0 .384 0 .576.012.05-.814.079-1.633.079-2.46a39.124 39.124 0 00-11.091-27.337z',
+    ],
   },
   {
     label: 'X',
@@ -102,7 +106,7 @@ const links = [
       </div>
       <div class="mt-6 space-y-4">
         <p>Web 制作会社でのデザイン・コーディングとチームリーダー、フリーランスでのフロントエンド開発を経て、現在は SaaS 企業でフロントエンドエンジニアとして働いています。</p>
-        <p>2023 年からは生成 AI プロダクトの立ち上げに参加し、UI / UX デザインからフロントエンド開発、プロンプトエンジニアリングまで幅広く担当。日々の開発では Claude Code などの AI ツールも活用しています。</p>
+        <p>2023 年からは生成 AI サービスの立ち上げに参加し、UI / UX デザインからフロントエンド開発、プロンプトエンジニアリングまで幅広く担当。日々の開発では Claude Code などの AI ツールも活用しています。</p>
         <p>個人での Web サイト制作・アプリケーション開発のご依頼も承っています。</p>
       </div>
       {/* 依頼への導線。ご依頼の案内文のすぐ下に置き、読んだ流れでお問い合わせフォームへ進めるようにする */}
@@ -181,8 +185,15 @@ const links = [
                 rel="noopener"
                 class="group flex items-center justify-between gap-4 rounded-md border border-secondary bg-surface/60 px-5 py-3 hover:-translate-y-0.5 hover:border-primary hover:opacity-100 hover:shadow-card"
               >
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="size-6 shrink-0 text-primary">
-                  <path d={link.icon} />
+                <svg
+                  aria-hidden="true"
+                  viewBox={link.viewBox ?? '0 0 24 24'}
+                  fill="currentColor"
+                  class="size-6 shrink-0 text-primary"
+                >
+                  {[link.icon].flat().map((d, i, all) => (
+                    <path d={d} opacity={i < all.length - 1 ? 0.55 : undefined} />
+                  ))}
                 </svg>
                 <span class="min-w-0 flex-1">
                   <span class="block font-en text-lg leading-heading font-normal">{link.label}</span>
