@@ -9,6 +9,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   // 本番URL。独自ドメインに移行したら変更する
   site: 'https://s-machino.netlify.app',
+  // リンクにマウスを乗せた時点（スマホはタップした時点）で遷移先の HTML を先に読み込み、クリック後の待ち時間を減らす
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   image: {
     // About のプロフィール画像（GitHub のアイコン）をビルド時に取得・最適化するため
     domains: ['avatars.githubusercontent.com'],
