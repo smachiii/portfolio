@@ -8,6 +8,7 @@ Satomi Machino のポートフォリオサイト。Astro + Tailwind CSS v4 で�
 - `pnpm preview` … ビルドして wrangler でローカル確認（Cloudflare 移行後向け。今は `pnpm astro preview` でも可）
 - `pnpm run deploy` … Cloudflare にデプロイ（移行後に使う。今は使わない）
 - `pnpm format` … Prettier（Tailwind のクラス順も整列）
+- `pnpm lint` … ESLint（JS/TS・Astro・アクセシビリティの推奨ルール。設定は `eslint.config.js`、整形は Prettier に任せる）
 
 ## 環境の前提
 - Node.js 24 / pnpm。依存のビルド許可は `pnpm-workspace.yaml` の `allowBuilds`（`package.json` の `"pnpm"` フィールドは使わない）。
@@ -24,4 +25,4 @@ Satomi Machino のポートフォリオサイト。Astro + Tailwind CSS v4 で�
 - ギャラリーは非表示中（`src/pages/_gallery.astro`。戻し方は README）。追加するときは `src/data/gallery.ts` に1行追加し、画像を `src/assets/images/gallery/` に置く。
 - 背景は `SilkBackground.astro`（WebGL）。動きを減らす設定・WebGL 非対応・タブ非表示のときの扱いを崩さない。
 - 共通パーツ: `PageTitle`（h1）、`Panel`（すりガラスのコンテンツ枠）、`SectionTitle`（h2）、`WorkImage` / `OriginalImage`（実績画像）、`Lightbox`。
-- 変更後は `pnpm build` が通ることを確認する。
+- 変更後は `pnpm lint` と `pnpm build` が通ることを確認する。

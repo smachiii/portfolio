@@ -11,6 +11,7 @@ pnpm install
 pnpm dev      # http://localhost:4321
 pnpm build        # 型チェック + ビルド
 pnpm check:links  # 実績・ギャラリーの外部リンクが生きているか確認
+pnpm lint         # ESLint（自動で直せるものは pnpm lint:fix）
 ```
 
 ### 環境まわりの注意
@@ -97,4 +98,3 @@ wrangler.jsonc        Cloudflare の設定（移行時用）
 - [x] お問い合わせフォーム（Netlify Forms）
 - [ ] 独自ドメインの取得 → Cloudflare へ移行（上の手順）
 - [ ] 実績の時期・立場の確認（frontmatter に `TODO（仮）` のコメントがあるもの）
-- [ ] 必要に応じて ESLint（`eslint-plugin-astro`）を追加
