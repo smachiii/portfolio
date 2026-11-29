@@ -161,9 +161,9 @@ const links = [
             <div class="sm:flex sm:gap-6">
               <dt class="shrink-0 font-en text-sm leading-heading font-normal sm:w-28 sm:py-1">{group.label}</dt>
               <dd>
-                <ul class="mt-2 list-inside list-disc marker:text-gray-300 sm:mt-0 sm:flex sm:flex-wrap sm:gap-x-8">
+                <ul class="mt-2 list-inside list-disc space-y-2 text-sm leading-heading marker:text-gray-300 sm:mt-0 sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-2 sm:space-y-0">
                   {group.items.map((item) => (
-                    <li>{item}</li>
+                    <li class="sm:py-1">{item}</li>
                   ))}
                 </ul>
               </dd>

@@ -1,36 +1,32 @@
 ---
-title: "株式会社井口石材"
+title: "ポートフォリオサイト"
 category: web
-url: "https://iguchisekizai.co.jp/"
-# TODO（仮）: 時期は旧ギャラリーの 2020.08 から（イートラスト在籍時と推測）
-spec: "2020.08 公開｜イートラスト株式会社 在籍時｜ディレクション・デザイン担当"
-tools: ["Direction", "Design", "Photoshop"]
-# 並び順は公開時期に合わせて、Case 01（2020.08）のすぐ後に置く
-order: 1.2
-thumbnail: ../../assets/images/works/iguchi/thumb.jpg
+url: "https://github.com/smachiii/portfolio"
+spec: "2026.11 公開｜個人開発"
+tools: ["Astro", "TypeScript", "Tailwind CSS v4", "MDX", "View Transitions", "Netlify", "pnpm"]
+roles: ["デザイン", "開発"]
+order: 12
+optimizeImages: true
+thumbnail: ../../assets/images/works/portfolio/thumb.jpg
+# 画像は 2026.11 時点の本番の About ページ全体を撮影したもの（サムネイルは Home + About）
 pc:
-  - ../../assets/images/works/iguchi/pc_1.jpg
-  - ../../assets/images/works/iguchi/pc_2.jpg
-  - ../../assets/images/works/iguchi/pc_3.jpg
+  - ../../assets/images/works/portfolio/pc_about.jpg
 sp:
-  - ../../assets/images/works/iguchi/sp_1.png
-  - ../../assets/images/works/iguchi/sp_2.png
-  - ../../assets/images/works/iguchi/sp_3.png
+  - ../../assets/images/works/portfolio/sp_about.jpg
 ---
 
-安永元年（1772年）創業の老舗石材店のコーポレートサイト。ディレクションとデザインを担当しました。
+このポートフォリオサイトです。Nuxt.js（Vue）+ SCSS で作っていた旧サイトを、Astro + Tailwind CSS v4 で作り直しました。ソースコードは GitHub で公開しています。
 
 ## 課題
 
-- 長い歴史に裏打ちされた信頼感を伝えつつ、新しいサービス「ソウルジュエリー」も紹介したい
-- 主な内容は、歴史ある寺院墓地の紹介や、墓石・メンテナンスなどのサービス内容
-- 利用者は高齢の方が多く、見やすさと落ち着きが欠かせない
+- 旧サイトはフレームワークと依存パッケージが古くなり、更新や実績の追加がしづらくなっていた
+- 実績ごとに載せたい内容（Web サイト・印刷物、ページ全体のキャプチャ、注記など）が違い、1つのテンプレートでは表現しきれなかった
+- 作り直しても、旧サイトの URL や検索エンジンからの評価は引き継ぎたい
 
 ## アプローチ
 
-- **ディレクションから参加**：サイトの構成や載せる内容の整理から関わり、寺院墓地・サービス・新サービスの見せ方を設計
-- **落ち着きと信頼感のあるデザイン**：深いグリーンを基調に、明朝体の見出しと写真を大きく使い、老舗らしい品のある印象に
-- **高齢の方にも見やすく**：文字を大きめにして余白を広く取り、電話番号とお問い合わせボタンを常に目に入る位置に配置
-- **寺院墓地の魅力が伝わる構成**：寺院ごとの紹介や季節の風景の写真で、実際の雰囲気がわかるように
-
-※ 画像は制作当時のものです。
+- **静的サイトとして高速に**：Astro で全ページを静的に出力し、必要なところ以外は JavaScript を送らない構成に
+- **実績を MDX で管理**：Content Collections と zod のスキーマで、Web と印刷物それぞれに必要な項目を型で定義。ファイルを1つ足すだけで実績を追加できる
+- **デザイントークンで統一**：Tailwind CSS v4 の `@theme` に色・影・行間などを定義し、任意値を使わずトークンだけでスタイリング
+- **見せ方の工夫**：ページ遷移は View Transitions でなめらかに。縦に長いページ全体のキャプチャはスクロールできる枠に、印刷物はクリックで拡大できるライトボックスで表示
+- **移行と運用**：旧 URL から新しいページへの 301 リダイレクト、サイトマップと Search Console の設定、外部リンク切れを確認するスクリプトを用意

@@ -7,9 +7,11 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageTitle from '@/components/PageTitle.astro';
 import Panel from '@/components/Panel.astro';
 
+// 1行の入力欄は leading-heading、お問い合わせ内容（複数行の文章）は body と同じ leading-body
 const fieldClass = 'w-full rounded-md border-none bg-muted px-4 py-2.5 outline-primary sm:flex-1';
+const inputClass = `${fieldClass} leading-heading`;
 const labelClass = 'flex flex-wrap items-center gap-y-1 sm:flex-nowrap';
-const labelTextClass = 'flex w-full items-center gap-2 font-normal sm:w-1/5';
+const labelTextClass = 'flex w-full items-center gap-2 leading-heading font-normal sm:w-1/5';
 // 必須の印。全項目が必須なので、どの項目にも付ける
 const requiredClass = 'rounded-xs bg-primary px-1.5 text-xs leading-heading text-surface';
 ---
@@ -17,7 +19,7 @@ const requiredClass = 'rounded-xs bg-primary px-1.5 text-xs leading-heading text
 <BaseLayout title="Contact" noindex>
   <PageTitle>Contact</PageTitle>
   <Panel>
-    <p class="mb-10 text-center leading-body">お仕事のご相談やご連絡は、こちらのフォームからお送りください。</p>
+    <p class="mb-10 text-center">お仕事のご相談やご連絡は、こちらのフォームからお送りください。</p>
     {/* data-astro-reload: ClientRouter を通さず、通常のフォーム送信で Netlify に POST する */}
     <form
       name="contact"
@@ -35,14 +37,15 @@ const requiredClass = 'rounded-xs bg-primary px-1.5 text-xs leading-heading text
       </p>
       <label class={labelClass}>
         <span class={labelTextClass}>お名前<span class={requiredClass}>必須</span></span>
-        <input type="text" name="name" required autocomplete="name" class={fieldClass} />
+        <input type="text" name="name" required autocomplete="name" class={inputClass} />
       </label>
       <label class={labelClass}>
         <span class={labelTextClass}>メールアドレス<span class={requiredClass}>必須</span></span>
-        <input type="email" name="email" required autocomplete="email" class={fieldClass} />
+        <input type="email" name="email" required autocomplete="email" class={inputClass} />
       </label>
-      <label class={labelClass}>
-        <span class={labelTextClass}>お問い合わせ内容<span class={requiredClass}>必須</span></span>
+      {/* 複数行の入力欄は、ラベルを上端にそろえる */}
+      <label class={`${labelClass} sm:items-start`}>
+        <span class={`${labelTextClass} sm:pt-2.5`}>お問い合わせ内容<span class={requiredClass}>必須</span></span>
         <textarea name="message" rows="6" required class={fieldClass}></textarea>
       </label>
       <p class="text-center">

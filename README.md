@@ -39,7 +39,7 @@ wrangler.jsonc        Cloudflare の設定（移行時用）
 
 `src/content/works/<id>.mdx` を作るだけで、一覧と詳細ページ（`/works/<id>`）ができる。項目は `src/content.config.ts` を参照。
 
-- **並び順**: `order` が大きいほど一覧の先頭。公開時期に合わせて小数（1.5 など）で間に入れてよい
+- **番号と並び順**: ファイル名（case01〜）は公開時期の古い順に振り、`order` も同じ数字にする。一覧は order の大きい順（新しい順）。新しい実績は次の番号（case13〜）で追加する
 - **画像の配信**: 旧サイトから移した低解像度の画像は `optimizeImages: false`（既定。元ファイルのまま配信）、新しく撮った高解像度の画像は `optimizeImages: true`（WebP 化・リサイズ）
 - **画像の見せ方**（`pages/works/[slug].astro`）:
   - 縦に長いページ全体のキャプチャ（PC は縦が横の 1.2 倍超、スマホは 2 倍超）は、スクロールできる枠に PC とスマホを並べる

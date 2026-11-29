@@ -15,7 +15,7 @@ export const getStaticPaths = (async () => {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { work } = Astro.props;
-const { title, category, url, spec, tools, pc, sp, images, optimizeImages } = work.data;
+const { title, category, url, spec, tools, roles, pc, sp, images, optimizeImages } = work.data;
 const { Content } = await render(work);
 const caseNo = work.id.replace('case', 'Case ');
 const fullImages = images.filter((img) => img.layout === 'full');
@@ -36,21 +36,37 @@ const thirdImages = images.filter((img) => img.layout === 'third');
 <BaseLayout title={`${title} | Works`}>
   <PageTitle>{caseNo}</PageTitle>
   <Panel as="article" class="space-y-10">
-    <header class="space-y-2">
+    {/* 見出しまわりは短い1行の情報なので leading-heading（デザインルール）。
+        詰まって見えないよう、行間ではなく「タイトル」と「詳細情報」のまとまりの間の余白で区切る */}
+    <header class="leading-heading">
       <p class="font-en text-xs text-primary uppercase">{category}</p>
-      <h2 class="text-lg font-normal">{title}</h2>
-      {
-        url && (
-          <a href={url} target="_blank" rel="noopener" class="block break-all text-primary">
-            {url}
-          </a>
-        )
-      }
-      {spec && <p class="text-sm">{spec}</p>}
-      <p class="font-en text-sm">{tools.join(' / ')}</p>
+      <h2 class="mt-2 text-lg font-normal">{title}</h2>
+      <div class="mt-6 space-y-4 text-sm">
+        {
+          url && (
+            <a href={url} target="_blank" rel="noopener" class="block break-all text-primary">
+              {url}
+            </a>
+          )
+        }
+        {spec && <p>{spec}</p>}
+        {
+          roles.length > 0 && (
+            <ul class="flex flex-wrap gap-1.5" aria-label="担当">
+              {roles.map((role) => (
+                <li class="rounded-xs bg-muted px-2 py-0.5 text-xs leading-heading">{role}</li>
+              ))}
+            </ul>
+          )
+        }
+        <p class="font-en">{tools.join(' / ')}</p>
+      </div>
     </header>
 
-    <div class="prose max-w-none prose-p:text-ink prose-headings:font-normal prose-headings:text-ink">
+    {/* typography プラグインの行間を、サイトのルール（文章 = leading-body、見出し = leading-heading）に合わせる */}
+    <div
+      class="prose max-w-none prose-headings:leading-heading prose-headings:font-normal prose-headings:text-ink prose-p:leading-body prose-p:text-ink prose-li:leading-body"
+    >
       <Content />
     </div>
 

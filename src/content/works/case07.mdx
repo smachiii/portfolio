@@ -1,31 +1,36 @@
 ---
-title: "ポートフォリオサイト"
+title: "カラーズ（株式会社R）"
 category: web
-url: "https://github.com/smachiii/portfolio"
-spec: "2026.11 公開｜個人開発"
-tools: ["Astro", "TypeScript", "Tailwind CSS v4", "MDX", "View Transitions", "Netlify", "pnpm"]
+# 時期と立場は Findy の職歴（株式会社R・個人受注、2022.04〜2024.05）に合わせている
+spec: "2022.04 – 2024.05｜個人受注（公開終了）"
+tools: ["Design", "Adobe XD", "React", "Next.js", "TypeScript", "Atomic Design", "SCSS", "microCMS", "GA4"]
+roles: ["デザイン", "開発", "保守・運用"]
 order: 7
-optimizeImages: true
-thumbnail: ../../assets/images/works/portfolio/thumb.jpg
-# 画像は 2026.11 時点の本番の About ページ全体を撮影したもの（サムネイルは Home + About）
+thumbnail: ../../assets/images/works/colors/thumb.jpg
 pc:
-  - ../../assets/images/works/portfolio/pc_about.jpg
+  - ../../assets/images/works/colors/pc_1.jpg
+  - ../../assets/images/works/colors/pc_2.jpg
+  - ../../assets/images/works/colors/pc_3.jpg
 sp:
-  - ../../assets/images/works/portfolio/sp_about.jpg
+  - ../../assets/images/works/colors/sp_1.png
+  - ../../assets/images/works/colors/sp_2.png
+  - ../../assets/images/works/colors/sp_3.png
 ---
 
-このポートフォリオサイトです。Nuxt.js（Vue）+ SCSS で作っていた旧サイトを、Astro + Tailwind CSS v4 で作り直しました。ソースコードは GitHub で公開しています。
+複数の店舗を運営するグループの、各店舗の空席数をリアルタイムに近い形で確認できるサイト。個人で受注し、デザインから Next.js と microCMS を使った Jamstack 構成での実装、公開後の運用までを担当しました。
 
 ## 課題
 
-- 旧サイトはフレームワークと依存パッケージが古くなり、更新や実績の追加がしづらくなっていた
-- 実績ごとに載せたい内容（Web サイト・印刷物、ページ全体のキャプチャ、注記など）が違い、1つのテンプレートでは表現しきれなかった
-- 作り直しても、旧サイトの URL や検索エンジンからの評価は引き継ぎたい
+- お客様が、グループ内のどの店舗に今空きがあるかを、電話する前にひと目で確認できるようにしたい
+- 空席数は営業中に何度も変わるため、店舗側がその場ですぐ更新でき、サイトにもすぐ反映される仕組みが必要
+- 年齢確認など、業種として必要な表示にも対応したい
 
 ## アプローチ
 
-- **静的サイトとして高速に**：Astro で全ページを静的に出力し、必要なところ以外は JavaScript を送らない構成に
-- **実績を MDX で管理**：Content Collections と zod のスキーマで、Web と印刷物それぞれに必要な項目を型で定義。ファイルを1つ足すだけで実績を追加できる
-- **デザイントークンで統一**：Tailwind CSS v4 の `@theme` に色・影・行間などを定義し、任意値を使わずトークンだけでスタイリング
-- **見せ方の工夫**：ページ遷移は View Transitions でなめらかに。縦に長いページ全体のキャプチャはスクロールできる枠に、印刷物はクリックで拡大できるライトボックスで表示
-- **移行と運用**：旧 URL から新しいページへの 301 リダイレクト、サイトマップと Search Console の設定、外部リンク切れを確認するスクリプトを用意
+- **Jamstack 構成**：Next.js（React・TypeScript）で作り、空席数や店舗情報は microCMS から API で取得。店舗側は管理画面で数字を変えるだけで更新できる
+- **新しい情報が上に来る一覧**：更新・公開された順に店舗を並べ替え、空席数と更新日時を店舗ごとに表示して、情報の新しさがわかるように
+- **すぐ行動できる UI**：店舗ごとに電話ボタン・住所・公式サイトへのリンクをまとめ、店内写真はタップで拡大表示。グループ内の店舗はロゴのメニューから選べるように
+- **Atomic Design でのコンポーネント設計**：店舗カードやボタンなどを部品に分けて組み立て、店舗が増えても同じ部品で対応できる構成に
+- **年齢確認と計測**：初回表示時の年齢確認モーダルを実装し、GA4 でアクセスを計測
+
+※ サイトの公開は終了しています。画像は制作当時のもので、スタッフの写真はぼかしています。
