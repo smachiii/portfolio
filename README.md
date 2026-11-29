@@ -94,4 +94,3 @@ wrangler.jsonc        Cloudflare の設定（移行時用）
 ## 残タスク
 
 - [ ] 独自ドメインの取得 → Cloudflare へ移行（上の手順）
-- [ ] 実績の時期・立場の確認（frontmatter に `TODO（仮）` のコメントがあるもの）
